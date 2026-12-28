@@ -1,0 +1,43 @@
+{
+  "name": "chronicle",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.29.1",
+  "scripts": {
+    "pages": "pnpm release:web && node scripts/pages.mjs",
+    "test": "node scripts/acceptance.mjs && node scripts/squad.mjs && node scripts/saves.mjs && node scripts/tideglass-guest.mjs && node scripts/campaign-replay.mjs && node scripts/story.mjs && node scripts/archive.mjs && node scripts/initiative.mjs && node scripts/siege.mjs && node scripts/apprentice.mjs && node scripts/generations.mjs && node scripts/school.mjs && node scripts/contracts.mjs && node scripts/seats.mjs && node scripts/forge.mjs && node scripts/borough.mjs && node scripts/shared-campaign.mjs",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "desktop": "node scripts/build.mjs player && tauri build --no-bundle",
+    "android": "node scripts/build.mjs player && cap sync android && cd android && ./gradlew assembleDebug",
+    "test:river": "pnpm build && node scripts/shared-campaign.mjs && node scripts/river-test.mjs",
+    "test:campaign": "node scripts/campaign-replay.mjs",
+    "release:web": "pnpm build && node scripts/package-web.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "phaser": "4.3.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@tauri-apps/cli": "^2.0.0",
+    "esbuild": "^0.27.0",
+    "linkedom": "0.18.15",
+    "nx": "24.2.1",
+    "prettier": "^3.6.0",
+    "typescript": "~6.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "nx",
+      "esbuild"
+    ]
+  }
+}

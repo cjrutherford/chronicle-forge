@@ -1,0 +1,17 @@
+{
+  "productName": "The Inheritance of Stars",
+  "version": "0.1.0",
+  "identifier": "org.chronicleforge.stars",
+  "build": {
+    "frontendDist": "../dist/player"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "The Inheritance of Stars",
+        "width": 1190,
+        "height": 820
+      }
+    ]
+  }
+}

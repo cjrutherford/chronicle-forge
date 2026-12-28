@@ -1,0 +1,5 @@
+{
+  "name": "engine",
+  "projectType": "library",
+  "sourceRoot": "libs/engine"
+}
